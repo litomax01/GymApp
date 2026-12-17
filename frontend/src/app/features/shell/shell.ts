@@ -37,6 +37,7 @@ import { AuthService } from '../../core/auth.service';
           <li><a class="link" routerLink="/acceso" routerLinkActive="active">Check-in</a></li>
           <li><a class="link" routerLink="/socios" routerLinkActive="active">Socios</a></li>
           <li><a class="link" routerLink="/planes" routerLinkActive="active">Planes</a></li>
+          @if (auth.isAdmin()) { <li><a class="link" routerLink="/usuarios" routerLinkActive="active">Usuarios</a></li> }
         </ul>
       </nav>
       <div class="who">

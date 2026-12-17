@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 
 import {
   CheckIn, ContractInput, DashboardSummary, Member, MemberInput, Membership, Page, PaymentInput, Plan, PlanInput,
+  Role, StaffUser, StaffUserCreate,
 } from './models';
 
 /** Único punto de acceso HTTP a la API; el resto de la app no conoce URLs. */
@@ -41,6 +42,23 @@ export class ApiService {
   }
   setPlanActive(id: number, active: boolean): Observable<Plan> {
     return this.http.patch<Plan>(`/api/plans/${id}/active/${active}`, {});
+  }
+
+  // Usuarios del personal (solo ADMIN)
+  listUsers(): Observable<StaffUser[]> {
+    return this.http.get<StaffUser[]>('/api/users');
+  }
+  createUser(body: StaffUserCreate): Observable<StaffUser> {
+    return this.http.post<StaffUser>('/api/users', body);
+  }
+  updateUser(id: number, body: { fullName: string; role: Role }): Observable<StaffUser> {
+    return this.http.put<StaffUser>(`/api/users/${id}`, body);
+  }
+  setUserActive(id: number, active: boolean): Observable<StaffUser> {
+    return this.http.patch<StaffUser>(`/api/users/${id}/active/${active}`, {});
+  }
+  resetUserPassword(id: number, password: string): Observable<void> {
+    return this.http.put<void>(`/api/users/${id}/password`, { password });
   }
 
   // Membresías y pagos

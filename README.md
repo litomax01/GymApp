@@ -14,6 +14,7 @@ nadie sabe quién está dejando de venir. GymFlow resuelve la operación diaria 
 |---|---|
 | Acceso | Login JWT con roles **ADMIN** y **RECEPTION**. |
 | Socios | Alta, edición, búsqueda parcial paginada, baja lógica (conserva historial). |
+| Usuarios | Solo ADMIN: alta del personal, cambio de rol, desactivar/reactivar y restablecer contraseña; no puede desactivarse a sí mismo y siempre queda un administrador activo. |
 | Planes y membresías | Catálogo de planes; contratar/renovar encadena periodos sin solapar; **precio congelado** por membresía. |
 | Pagos | Cobro total o parcial, saldo pendiente, rechazo de sobrepagos; contratación + cobro en una transacción. |
 | Check-in | Valida la cuota en el momento; muestra verde/rojo con motivo; los accesos denegados también se registran. |
@@ -41,7 +42,7 @@ SPRING_PROFILES_ACTIVE=demo docker compose up --build    # sin "demo" arranca va
 # http://localhost:8088   admin@gymflow.test / recepcion@gymflow.test  ·  Admin123!
 ```
 Sin el perfil `demo` no existe ningún usuario: crea el primero directamente en la base de datos
-(hash BCrypt en `app_users`). Una gestión de usuarios desde la interfaz está pendiente.
+(hash BCrypt en `app_users`); a partir de ahí el administrador crea al resto del personal desde **Usuarios**.
 
 ## Ejecutar en local sin Docker ni PostgreSQL
 Requiere JDK 21+ y Node 22+.

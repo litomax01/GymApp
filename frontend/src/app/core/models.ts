@@ -60,6 +60,22 @@ export interface PlanInput {
   durationDays: number;
 }
 
+export interface StaffUser {
+  id: number;
+  email: string;
+  fullName: string;
+  role: Role;
+  active: boolean;
+  createdAt: string;
+}
+
+export interface StaffUserCreate {
+  email: string;
+  fullName: string;
+  role: Role;
+  password: string;
+}
+
 export interface PaymentInput {
   amount: number;
   method: PaymentMethod;

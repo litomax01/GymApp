@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { authGuard } from './core/auth.http';
+import { adminGuard, authGuard } from './core/auth.http';
 
 export const routes: Routes = [
   { path: 'login', title: 'Entrar · GymFlow', loadComponent: () => import('./features/login/login').then((m) => m.Login) },
@@ -17,6 +17,7 @@ export const routes: Routes = [
       { path: 'socios/:id', title: 'Ficha de socio · GymFlow', loadComponent: () => import('./features/members/member-detail').then((m) => m.MemberDetail) },
       { path: 'socios/:id/editar', title: 'Editar socio · GymFlow', loadComponent: () => import('./features/members/member-form').then((m) => m.MemberForm) },
       { path: 'planes', title: 'Planes · GymFlow', loadComponent: () => import('./features/plans/plans').then((m) => m.Plans) },
+      { path: 'usuarios', title: 'Usuarios · GymFlow', canActivate: [adminGuard], loadComponent: () => import('./features/users/users').then((m) => m.Users) },
     ],
   },
   { path: '**', redirectTo: '' },

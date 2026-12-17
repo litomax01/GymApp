@@ -9,4 +9,8 @@ public interface AppUserRepository extends JpaRepository<AppUser, Long> {
 
     @Query("select u from AppUser u where lower(u.email) = lower(:email)")
     Optional<AppUser> findByEmailIgnoreCase(String email);
+
+    java.util.List<AppUser> findAllByOrderByFullNameAsc();
+
+    long countByRoleAndActiveTrue(Role role);
 }
